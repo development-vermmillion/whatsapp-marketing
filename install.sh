@@ -9,14 +9,14 @@ cd "$ROOT"
 if [ ! -f artisan ]; then
   TMP="$(mktemp -d)"
   echo "==> Downloading Laravel 12 skeleton"
-  composer create-project laravel/laravel "$TMP/app" "^12.0" --no-interaction --no-scripts --prefer-dist
+  composer create-project laravel/laravel "$TMP/app" "~12.0" --no-interaction --no-scripts --prefer-dist
   # copy skeleton files that do not exist in the repo yet (never overwrite ours)
   cp -Rn "$TMP/app/." "$ROOT/"
   rm -rf "$TMP"
 fi
 
 echo "==> Installing Filament admin panel"
-composer require filament/filament:"^3.3" -W --no-interaction
+composer require filament/filament:"~3.3" -W --no-interaction
 
 [ -f .env ] || cp .env.example .env
 php artisan key:generate --force

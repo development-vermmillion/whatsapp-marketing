@@ -31,6 +31,8 @@ stay within your Meta messaging tier (250 → 1K → 10K → 100K unique custome
 
 ## Install
 
+> Windows `cmd` swallows the `^` character, so version constraints in this project use `~` (e.g. `~3.3`). If Composer ever says it found `3.3.0 (exact version match)`, that is why.
+
 Requirements: PHP 8.2+ (extensions `intl mbstring pdo_mysql zip curl openssl`), Composer, MySQL.
 
 ```bash
